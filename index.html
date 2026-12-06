@@ -153,12 +153,12 @@
                 <div class="w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">主項目</label><select id="mMain" onchange="window.handleMChange()" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="🌊 尿+1">🌊 尿+1</option><option value="💩 便+1">💩 便+1</option><option value="g_weight">⚖️ 體重紀錄...</option><option value="g_supp">🚪 出門前準備...</option><option value="g_morning">🌅 早晨空腹飲品...</option><option value="g_water">💧 喝水加壓...</option><option value="g_pre">🛡️ 餐前護盾...</option><option value="g_post">🛡️ 餐後護盾...</option><option value="g_drink">🍹 無負擔飲料...</option><option value="g_tea">🧋 下午茶飲品...</option><option value="g_bed">💤 睡前防護...</option><option value="g_ult">🛡️ 終極防護...</option></select></div>
                 <div id="mSubArea" class="hidden w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">細項選擇</label><select id="mSub" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"></select></div>
                 <div id="mWeightArea" class="hidden w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">體重 (kg)</label><input type="number" step="0.1" min="1" max="300" id="mWeight" placeholder="請輸入體重 (例: 50.5)" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold text-center bg-white text-lg text-[#8c6b5d] outline-none"></div>
-                <div id="mSuppArea" class="hidden w-full">
+                <div id="mCheckArea" class="hidden w-full">
                     <div class="flex items-center justify-between mb-2">
-                        <label class="text-xs text-[#8c6b5d] font-bold">營養品勾選（不勾即僅喝水）</label>
-                        <button type="button" id="mSuppToggleAll" class="text-xs text-[#8c6b5d] bg-[#f3ead7] px-2.5 py-1 rounded-lg font-bold">✅ 全選</button>
+                        <label id="mCheckLabel" class="text-xs text-[#8c6b5d] font-bold">勾選項目</label>
+                        <button type="button" id="mCheckToggleAll" class="text-xs text-[#8c6b5d] bg-[#f3ead7] px-2.5 py-1 rounded-lg font-bold">✅ 全選</button>
                     </div>
-                    <div id="mSuppChecks" class="grid grid-cols-2 gap-2"></div>
+                    <div id="mCheckList" class="grid grid-cols-2 gap-2"></div>
                 </div>
                 <div id="mDrinkArea" class="hidden w-full space-y-3">
                     <div><label class="text-xs text-[#8c6b5d] font-bold block mb-1">飲料項目</label><select id="mDrinkType" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="🍊 偶像雙效茶">🍊 偶像雙效茶</option><option value="🍋 檸檬綠茶">🍋 檸檬綠茶</option><option value="🍋 康普茶">🍋 康普茶</option></select></div>
@@ -167,14 +167,6 @@
                 </div>
             </div>
             <div class="flex gap-3 mt-6"><button onclick="window.closeAll()" class="flex-1 py-3 text-[#8c6b5d] font-bold">取消</button><button onclick="window.submitManual()" class="flex-1 bg-[#bda493] text-white py-3 rounded-2xl font-bold shadow-lg">確定補登</button></div>
-        </div>
-    </div>
-
-    <div id="dropdownModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex-col justify-center items-center p-4">
-        <div class="bg-[#fdfbf8] p-6 rounded-3xl shadow-2xl max-w-sm w-full border-2 border-[#e6d5c3] modal-enter">
-            <h3 id="dTitle" class="text-xl font-bold text-[#8c6b5d] mb-4 text-center">選擇項目</h3>
-            <div class="mb-6"><select id="dSelect" class="w-full px-4 py-4 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"></select></div>
-            <div class="flex gap-3"><button onclick="window.closeAll()" class="flex-1 py-3 text-[#8c6b5d] font-bold">取消</button><button id="dConfirmBtn" class="flex-1 bg-[#bda493] text-white py-3 rounded-2xl font-bold shadow-lg">確定紀錄</button></div>
         </div>
     </div>
 
@@ -407,9 +399,50 @@
             window.addLog(`⚖️ 體重紀錄：${val} kg`);
         };
 
-        const SUPPLEMENT_ITEMS = ['💊 B群', '👁️ 葉黃素', '🍒 蔓越莓錠', '✨ 膠原蛋白錠'];
+        const CHECK_CONFIGS = {
+            'g_supp': {
+                title: '🚪 出門前準備',
+                subtitle: '💧 檸檬橄欖水 (400ml)，可複選營養品（不勾即僅喝水）',
+                manualLabel: '營養品勾選（不勾即僅喝水）',
+                base: '🚪 🍋🫒 檸檬橄欖水 (400ml)',
+                items: ['💊 B群', '👁️ 葉黃素', '🍒 蔓越莓錠', '✨ 膠原蛋白錠'],
+                allowEmpty: true
+            },
+            'g_pre': {
+                title: '🛡️ 餐前護盾',
+                subtitle: '可複選項目（至少勾選一項）',
+                manualLabel: '餐前護盾勾選',
+                base: '🛡️ 餐前護盾',
+                items: ['💚 綠棒', '🩷 粉錠'],
+                allowEmpty: false
+            },
+            'g_post': {
+                title: '🛡️ 餐後護盾',
+                subtitle: '可複選項目（至少勾選一項）',
+                manualLabel: '餐後護盾勾選',
+                base: '🛡️ 餐後護盾',
+                items: ['🩵 藍棒', '🤎 粉褐棒'],
+                allowEmpty: false
+            },
+            'g_bed': {
+                title: '💤 睡前防護',
+                subtitle: '可複選項目（至少勾選一項）',
+                manualLabel: '睡前防護勾選',
+                base: '💤 睡前防護',
+                items: ['💛 黃包', '🤍 美白粉', '🩶 美白片'],
+                allowEmpty: false
+            },
+            'g_ult': {
+                title: '🛡️ 終極防護',
+                subtitle: '可複選項目（至少勾選一項）',
+                manualLabel: '終極防護勾選',
+                base: '🛡️ 終極防護',
+                items: ['🔴 紅包', '🟣 紫瓶'],
+                allowEmpty: false
+            }
+        };
 
-        const renderSupplementChecks = (containerEl, toggleBtnEl, compact = false) => {
+        const renderCheckboxItems = (items, containerEl, toggleBtnEl, compact = false) => {
             containerEl.innerHTML = '';
             const inputs = [];
 
@@ -436,7 +469,7 @@
                 }
             };
 
-            SUPPLEMENT_ITEMS.forEach(item => {
+            items.forEach(item => {
                 const label = document.createElement('label');
                 const input = document.createElement('input');
                 input.type = 'checkbox';
@@ -526,76 +559,65 @@
             `;
         };
 
-        const setupDropdownModal = (title, options, baseStr) => {
-            document.getElementById('dTitle').innerText = title;
-            const selectEl = document.getElementById('dSelect');
-            selectEl.innerHTML = options.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
-            document.getElementById('dConfirmBtn').onclick = () => {
-                const val = selectEl.value;
-                if (val === 'none') window.addLog(baseStr);
-                else window.addLog(baseStr ? `${baseStr} [吃：${val}]` : val);
-            };
-            open('dropdownModal');
-        };
-
-        window.showSupplementModal = () => {
-            const getSelected = renderSupplementChecks(
+        const openCheckModal = (key) => {
+            const cfg = CHECK_CONFIGS[key];
+            if (!cfg) return;
+            document.getElementById('cTitle').innerText = cfg.title;
+            document.getElementById('cSubtitle').innerText = cfg.subtitle;
+            const getSelected = renderCheckboxItems(
+                cfg.items,
                 document.getElementById('cList'),
                 document.getElementById('cToggleAllBtn'),
                 false
             );
             document.getElementById('cConfirmBtn').onclick = () => {
-                const base = '🚪 🍋🫒 檸檬橄欖水 (400ml)';
                 const selected = getSelected();
-                window.addLog(selected.length ? `${base} [吃：${selected.join('、')}]` : base);
+                if (!selected.length && !cfg.allowEmpty) {
+                    window.showMsg('⚠️', '提醒', '請至少勾選一項！', false);
+                    return;
+                }
+                window.addLog(selected.length ? `${cfg.base} [吃：${selected.join('、')}]` : cfg.base);
             };
             open('checkModal');
         };
-        window.showPreShield = () => setupDropdownModal('🛡️ 餐前護盾', [{v:'💚 綠棒', t:'💚 綠棒'}, {v:'🩷 粉錠', t:'🩷 粉錠'}, {v:'💚 綠棒、🩷 粉錠', t:'🛡️ 💚 綠棒 + 🩷 粉錠 (全吃)'}], '🛡️ 餐前護盾');
-        window.showPostShield = () => setupDropdownModal('🛡️ 餐後護盾', [{v:'🩵 藍棒', t:'🩵 藍棒'}, {v:'🤎 粉褐棒', t:'🤎 粉褐棒'}, {v:'🩵 藍棒、🤎 粉褐棒', t:'🛡️ 🩵 藍棒 + 🤎 粉褐棒 (全吃)'}], '🛡️ 餐後護盾');
-        window.showBedtimeModal = () => setupDropdownModal('💤 睡前防護', [
-            {v:'💛 黃包', t:'💛 黃包'},
-            {v:'🤍 美白粉', t:'🤍 美白粉'},
-            {v:'🩶 美白片', t:'🩶 美白片'},
-            {v:'💛 黃包、🤍 美白粉', t:'💤 💛 黃包 + 🤍 美白粉'},
-            {v:'💛 黃包、🩶 美白片', t:'💤 💛 黃包 + 🩶 美白片'},
-            {v:'🤍 美白粉、🩶 美白片', t:'💤 🤍 美白粉 + 🩶 美白片'},
-            {v:'💛 黃包、🤍 美白粉、🩶 美白片', t:'💤 💛 黃包 + 🤍 美白粉 + 🩶 美白片 (全吃)'}
-        ], '💤 睡前防護');
-        window.showUltimateModal = () => setupDropdownModal('🛡️ 終極防護', [{v:'🔴 紅包', t:'🔴 紅包'}, {v:'🟣 紫瓶', t:'🟣 紫瓶'}, {v:'🔴 紅包、🟣 紫瓶', t:'🛡️ 🔴 紅包 + 🟣 紫瓶 (全吃)'}], '🛡️ 終極防護');
+
+        window.showSupplementModal = () => openCheckModal('g_supp');
+        window.showPreShield = () => openCheckModal('g_pre');
+        window.showPostShield = () => openCheckModal('g_post');
+        window.showBedtimeModal = () => openCheckModal('g_bed');
+        window.showUltimateModal = () => openCheckModal('g_ult');
 
         const sOpts = {
             'g_morning': [{v:'🌅 🍋☕ 檸檬黑咖啡 (340ml)',t:'🍋☕ 檸檬黑咖啡'},{v:'🌅 🌹🫖 玫瑰暖宮茶 (340ml)',t:'🌹🫖 玫瑰暖宮茶'}],
             'g_water': [{v:'💧 喝水加壓 (400ml)',t:'💧 400ml'},{v:'💧 喝水加壓 (415ml)',t:'💧 415ml'},{v:'💧 喝水加壓 (540ml)',t:'💧 540ml'},{v:'💧 喝水加壓 (710ml)',t:'💧 710ml'},{v:'💧 喝水加壓 (740ml)',t:'💧 740ml'},{v:'💧 喝水加壓 (945ml)',t:'💧 945ml'}],
-            'g_pre': [{v:'🛡️ 餐前護盾 [吃：💚 綠棒]',t:'💚 綠棒'},{v:'🛡️ 餐前護盾 [吃：🩷 粉錠]',t:'🩷 粉錠'},{v:'🛡️ 餐前護盾 [吃：💚 綠棒、🩷 粉錠]',t:'🛡️ 💚 綠棒 + 🩷 粉錠'}],
-            'g_post': [{v:'🛡️ 餐後護盾 [吃：🩵 藍棒]',t:'🩵 藍棒'},{v:'🛡️ 餐後護盾 [吃：🤎 粉褐棒]',t:'🤎 粉褐棒'},{v:'🛡️ 餐後護盾 [吃：🩵 藍棒、🤎 粉褐棒]',t:'🛡️ 🩵 藍棒 + 🤎 粉褐棒'}],
-            'g_tea': [{v:'🧋 🍶 焙茶高蛋白拿鐵',t:'🍶 焙茶拿鐵'},{v:'🧋 🍵 抹茶拿鐵',t:'🍵 抹茶拿鐵'},{v:'🧋 🫐 藍莓無糖豆漿',t:'🫐 藍莓豆漿'},{v:'🧋 🥤 無糖泰奶',t:'🥤 無糖泰奶'},{v:'🧋 🫖 無糖奶茶',t:'🫖 無糖奶茶'},{v:'🧋 🍫 巧克力牛奶',t:'🍫 巧克力牛奶'},{v:'🧋 🥥 椰子水',t:'🥥 椰子水'}],
-            'g_bed': [{v:'💤 睡前防護 [吃：💛 黃包]',t:'💛 黃包'},{v:'💤 睡前防護 [吃：🤍 美白粉]',t:'🤍 美白粉'},{v:'💤 睡前防護 [吃：🩶 美白片]',t:'🩶 美白片'},{v:'💤 睡前防護 [吃：💛 黃包、🤍 美白粉]',t:'💤 💛 黃包 + 🤍 美白粉'},{v:'💤 睡前防護 [吃：💛 黃包、🩶 美白片]',t:'💤 💛 黃包 + 🩶 美白片'},{v:'💤 睡前防護 [吃：🤍 美白粉、🩶 美白片]',t:'💤 🤍 美白粉 + 🩶 美白片'},{v:'💤 睡前防護 [吃：💛 黃包、🤍 美白粉、🩶 美白片]',t:'💤 💛 黃包 + 🤍 美白粉 + 🩶 美白片 (全吃)'}],
-            'g_ult': [{v:'🛡️ 終極防護 [吃：🔴 紅包]',t:'🔴 紅包'},{v:'🛡️ 終極防護 [吃：🟣 紫瓶]',t:'🟣 紫瓶'},{v:'🛡️ 終極防護 [吃：🔴 紅包、🟣 紫瓶]',t:'🛡️ 🔴 紅包 + 🟣 紫瓶'}]
+            'g_tea': [{v:'🧋 🍶 焙茶高蛋白拿鐵',t:'🍶 焙茶拿鐵'},{v:'🧋 🍵 抹茶拿鐵',t:'🍵 抹茶拿鐵'},{v:'🧋 🫐 藍莓無糖豆漿',t:'🫐 藍莓豆漿'},{v:'🧋 🥤 無糖泰奶',t:'🥤 無糖泰奶'},{v:'🧋 🫖 無糖奶茶',t:'🫖 無糖奶茶'},{v:'🧋 🍫 巧克力牛奶',t:'🍫 巧克力牛奶'},{v:'🧋 🥥 椰子水',t:'🥥 椰子水'}]
         };
 
-        let getManualSuppSelected = () => [];
+        let getManualCheckSelected = () => [];
 
         window.handleMChange = () => {
             const v = document.getElementById('mMain').value;
             const area = document.getElementById('mSubArea');
             const sub = document.getElementById('mSub');
             const weightArea = document.getElementById('mWeightArea');
-            const suppArea = document.getElementById('mSuppArea');
+            const checkArea = document.getElementById('mCheckArea');
             const drinkArea = document.getElementById('mDrinkArea');
             area.classList.add('hidden');
             weightArea.classList.add('hidden');
-            suppArea.classList.add('hidden');
+            checkArea.classList.add('hidden');
             drinkArea.classList.add('hidden');
             if (v === 'g_weight') {
                 weightArea.classList.remove('hidden');
-            } else if (v === 'g_supp') {
-                getManualSuppSelected = renderSupplementChecks(
-                    document.getElementById('mSuppChecks'),
-                    document.getElementById('mSuppToggleAll'),
+            } else if (CHECK_CONFIGS[v]) {
+                const cfg = CHECK_CONFIGS[v];
+                document.getElementById('mCheckLabel').textContent = cfg.manualLabel;
+                getManualCheckSelected = renderCheckboxItems(
+                    cfg.items,
+                    document.getElementById('mCheckList'),
+                    document.getElementById('mCheckToggleAll'),
                     true
                 );
-                suppArea.classList.remove('hidden');
+                checkArea.classList.remove('hidden');
             } else if (v === 'g_drink') {
                 drinkArea.classList.remove('hidden');
             } else if (sOpts[v]) {
@@ -632,10 +654,14 @@
                 window.addLog(`⚖️ 體重紀錄：${val} kg`, t);
                 return;
             }
-            if (m === 'g_supp') {
-                const base = '🚪 🍋🫒 檸檬橄欖水 (400ml)';
-                const selected = getManualSuppSelected();
-                window.addLog(selected.length ? `${base} [吃：${selected.join('、')}]` : base, t);
+            if (CHECK_CONFIGS[m]) {
+                const cfg = CHECK_CONFIGS[m];
+                const selected = getManualCheckSelected();
+                if (!selected.length && !cfg.allowEmpty) {
+                    window.showMsg('⚠️', '提醒', '請至少勾選一項！', false);
+                    return;
+                }
+                window.addLog(selected.length ? `${cfg.base} [吃：${selected.join('、')}]` : cfg.base, t);
                 return;
             }
             if (m === 'g_drink') {
