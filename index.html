@@ -97,7 +97,7 @@
         <button class="action-btn" onclick="window.showWaterModal()">💧 喝水加壓</button>
         <button class="action-btn" onclick="window.showPreShield()">🛡️ 餐前護盾</button>
         <button class="action-btn" onclick="window.showPostShield()">🛡️ 餐後護盾</button>
-        <button class="action-btn" onclick="window.showKombuchaModal()">🍋 康普茶完食</button>
+        <button class="action-btn" onclick="window.showLightDrinkModal()">🍹 無負擔飲料</button>
         <button class="action-btn" onclick="window.showAfternoonTeaModal()">🧋 下午茶飲品</button>
         <button class="action-btn" onclick="window.showBedtimeModal()">💤 睡前防護</button>
         <button class="action-btn bg-[#fdfbf8] border-[#dcc9bc]" onclick="window.showUltimateModal()">🛡️ 終極防護</button>
@@ -146,13 +146,25 @@
     </div>
 
     <div id="manualBox" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex-col justify-center items-center p-4">
-        <div class="bg-[#fdfbf8] p-6 rounded-3xl shadow-2xl max-w-sm w-full border-2 border-[#e6d5c3] modal-enter" id="manualContent">
+        <div class="bg-[#fdfbf8] p-6 rounded-3xl shadow-2xl max-w-sm w-full max-h-[85vh] overflow-y-auto border-2 border-[#e6d5c3] modal-enter" id="manualContent">
             <h3 class="text-xl font-bold text-[#8c6b5d] mb-4 text-center">🕒 補登紀錄</h3>
             <div class="space-y-4 text-left w-full">
                 <div class="w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">時間</label><input type="time" id="mTime" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold text-center bg-white text-lg text-[#8c6b5d]"></div>
-                <div class="w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">主項目</label><select id="mMain" onchange="window.handleMChange()" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="🌊 尿+1">🌊 尿+1</option><option value="💩 便+1">💩 便+1</option><option value="g_weight">⚖️ 體重紀錄...</option><option value="g_supp">🚪 出門前準備...</option><option value="g_morning">🌅 早晨空腹飲品...</option><option value="g_water">💧 喝水加壓...</option><option value="g_pre">🛡️ 餐前護盾...</option><option value="g_post">🛡️ 餐後護盾...</option><option value="g_kb">🍋 康普茶完食...</option><option value="g_tea">🧋 下午茶飲品...</option><option value="g_bed">💤 睡前防護...</option><option value="g_ult">🛡️ 終極防護...</option></select></div>
+                <div class="w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">主項目</label><select id="mMain" onchange="window.handleMChange()" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="🌊 尿+1">🌊 尿+1</option><option value="💩 便+1">💩 便+1</option><option value="g_weight">⚖️ 體重紀錄...</option><option value="g_supp">🚪 出門前準備...</option><option value="g_morning">🌅 早晨空腹飲品...</option><option value="g_water">💧 喝水加壓...</option><option value="g_pre">🛡️ 餐前護盾...</option><option value="g_post">🛡️ 餐後護盾...</option><option value="g_drink">🍹 無負擔飲料...</option><option value="g_tea">🧋 下午茶飲品...</option><option value="g_bed">💤 睡前防護...</option><option value="g_ult">🛡️ 終極防護...</option></select></div>
                 <div id="mSubArea" class="hidden w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">細項選擇</label><select id="mSub" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"></select></div>
                 <div id="mWeightArea" class="hidden w-full"><label class="text-xs text-[#8c6b5d] font-bold block mb-1">體重 (kg)</label><input type="number" step="0.1" min="1" max="300" id="mWeight" placeholder="請輸入體重 (例: 50.5)" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold text-center bg-white text-lg text-[#8c6b5d] outline-none"></div>
+                <div id="mSuppArea" class="hidden w-full">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs text-[#8c6b5d] font-bold">營養品勾選（不勾即僅喝水）</label>
+                        <button type="button" id="mSuppToggleAll" class="text-xs text-[#8c6b5d] bg-[#f3ead7] px-2.5 py-1 rounded-lg font-bold">✅ 全選</button>
+                    </div>
+                    <div id="mSuppChecks" class="grid grid-cols-2 gap-2"></div>
+                </div>
+                <div id="mDrinkArea" class="hidden w-full space-y-3">
+                    <div><label class="text-xs text-[#8c6b5d] font-bold block mb-1">飲料項目</label><select id="mDrinkType" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="🍊 偶像雙效茶">🍊 偶像雙效茶</option><option value="🍋 檸檬綠茶">🍋 檸檬綠茶</option><option value="🍋 康普茶">🍋 康普茶</option></select></div>
+                    <div><label class="text-xs text-[#8c6b5d] font-bold block mb-1">水量</label><select id="mDrinkVol" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="300ml">300ml</option><option value="400ml">400ml</option><option value="500ml">500ml</option></select></div>
+                    <div><label class="text-xs text-[#8c6b5d] font-bold block mb-1">水源</label><select id="mDrinkSrc" class="w-full px-4 py-3 rounded-2xl border-2 border-[#e6d5c3] font-bold bg-white text-[15px] text-[#8c6b5d]"><option value="kettle">💧 水壺的水 (不計)</option><option value="extra">🚰 額外的水 (計入)</option></select></div>
+                </div>
             </div>
             <div class="flex gap-3 mt-6"><button onclick="window.closeAll()" class="flex-1 py-3 text-[#8c6b5d] font-bold">取消</button><button onclick="window.submitManual()" class="flex-1 bg-[#bda493] text-white py-3 rounded-2xl font-bold shadow-lg">確定補登</button></div>
         </div>
@@ -166,10 +178,22 @@
         </div>
     </div>
 
+    <div id="checkModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex-col justify-center items-center p-4">
+        <div class="bg-[#fdfbf8] p-6 rounded-3xl shadow-2xl max-w-sm w-full border-2 border-[#e6d5c3] modal-enter">
+            <h3 id="cTitle" class="text-xl font-bold text-[#8c6b5d] mb-1 text-center">🚪 出門前準備</h3>
+            <p id="cSubtitle" class="text-xs text-[#a38c82] mb-4 text-center">💧 檸檬橄欖水 (400ml)，可複選營養品（不勾即僅喝水）</p>
+            <div class="flex justify-end mb-2">
+                <button type="button" id="cToggleAllBtn" class="text-xs text-[#8c6b5d] bg-[#f3ead7] px-3 py-1.5 rounded-xl font-bold">✅ 全選</button>
+            </div>
+            <div id="cList" class="grid grid-cols-1 gap-2.5 mb-5"></div>
+            <div class="flex gap-3"><button onclick="window.closeAll()" class="flex-1 py-3 text-[#8c6b5d] font-bold">取消</button><button id="cConfirmBtn" class="flex-1 bg-[#bda493] text-white py-3 rounded-2xl font-bold shadow-lg">確定紀錄</button></div>
+        </div>
+    </div>
+
     <div id="simpleModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex-col justify-center items-center p-4">
         <div class="bg-[#fdfbf8] p-6 rounded-3xl shadow-2xl max-w-sm w-full border-2 border-[#e6d5c3] modal-enter">
             <h3 id="sTitle" class="text-xl font-bold text-[#8c6b5d] mb-4 text-center">請選擇</h3>
-            <div id="sBtns" class="grid grid-cols-1 gap-3"></div><button onclick="window.closeAll()" class="w-full mt-4 py-2 opacity-60 text-[#8c6b5d] font-bold">取消</button>
+            <div id="sBtns" class="grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto"></div><button onclick="window.closeAll()" class="w-full mt-4 py-2 opacity-60 text-[#8c6b5d] font-bold">取消</button>
         </div>
     </div>
 
@@ -383,35 +407,123 @@
             window.addLog(`⚖️ 體重紀錄：${val} kg`);
         };
 
+        const SUPPLEMENT_ITEMS = ['💊 B群', '👁️ 葉黃素', '🍒 蔓越莓錠', '✨ 膠原蛋白錠'];
+
+        const renderSupplementChecks = (containerEl, toggleBtnEl, compact = false) => {
+            containerEl.innerHTML = '';
+            const inputs = [];
+
+            const syncStyles = () => {
+                let checkedCount = 0;
+                inputs.forEach(({ input, label, box }) => {
+                    if (input.checked) {
+                        checkedCount++;
+                        label.className = compact
+                            ? "flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#bda493] bg-[#f6ede4] text-[#5c4c43] font-bold text-sm cursor-pointer select-none transition"
+                            : "flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#bda493] bg-[#f6ede4] text-[#5c4c43] font-bold text-[15px] cursor-pointer select-none transition";
+                        box.className = "w-5 h-5 rounded-md border-2 border-[#bda493] bg-[#bda493] text-white flex items-center justify-center text-xs font-bold shrink-0";
+                        box.textContent = "✓";
+                    } else {
+                        label.className = compact
+                            ? "flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#e6d5c3] bg-white text-[#8c6b5d] font-bold text-sm cursor-pointer select-none transition"
+                            : "flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#e6d5c3] bg-white text-[#8c6b5d] font-bold text-[15px] cursor-pointer select-none transition";
+                        box.className = "w-5 h-5 rounded-md border-2 border-[#dcc9bc] bg-white text-transparent flex items-center justify-center text-xs font-bold shrink-0";
+                        box.textContent = "";
+                    }
+                });
+                if (toggleBtnEl) {
+                    toggleBtnEl.textContent = checkedCount === inputs.length ? '⬜ 清除全選' : '✅ 全選';
+                }
+            };
+
+            SUPPLEMENT_ITEMS.forEach(item => {
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.value = item;
+                input.className = 'sr-only';
+
+                const box = document.createElement('span');
+                const text = document.createElement('span');
+                text.textContent = item;
+
+                label.appendChild(input);
+                label.appendChild(box);
+                label.appendChild(text);
+                input.addEventListener('change', syncStyles);
+                containerEl.appendChild(label);
+                inputs.push({ input, label, box });
+            });
+
+            if (toggleBtnEl) {
+                toggleBtnEl.onclick = () => {
+                    const allChecked = inputs.every(x => x.input.checked);
+                    inputs.forEach(x => { x.input.checked = !allChecked; });
+                    syncStyles();
+                };
+            }
+
+            syncStyles();
+            return () => inputs.filter(x => x.input.checked).map(x => x.input.value);
+        };
+
         window.showMorningModal = () => {
             document.getElementById('sTitle').innerText = '🌅 早晨空腹飲品';
-            document.getElementById('sBtns').innerHTML = `<button onclick="window.addLog('🌅 🍋☕ 檸檬黑咖啡 (340ml)')" class="bg-[#fff9ce] border-2 border-[#f0e6aa] py-4 rounded-2xl font-bold text-[#8c7b5d]">❶ 🍋☕ 檸檬黑咖啡</button><button onclick="window.addLog('🌅 🌹🫖 玫瑰暖宮茶 (340ml)')" class="bg-[#ffe8ee] border-2 border-[#f0d1d9] py-4 rounded-2xl font-bold text-[#8c6a71]">❷ 🌹🫖 玫瑰暖宮茶</button>`;
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = `<button onclick="window.addLog('🌅 🍋☕ 檸檬黑咖啡 (340ml)')" class="bg-[#fff9ce] border-2 border-[#f0e6aa] py-4 rounded-2xl font-bold text-[#8c7b5d]">❶ 🍋☕ 檸檬黑咖啡</button><button onclick="window.addLog('🌅 🌹🫖 玫瑰暖宮茶 (340ml)')" class="bg-[#ffe8ee] border-2 border-[#f0d1d9] py-4 rounded-2xl font-bold text-[#8c6a71]">❷ 🌹🫖 玫瑰暖宮茶</button>`;
             open('simpleModal');
         };
         window.showWaterModal = () => {
             document.getElementById('sTitle').innerText = '💧 喝水加壓';
-            document.getElementById('sBtns').innerHTML = [400, 500, 710, 890].map(v => `<button onclick="window.addLog('💧 喝水加壓 (${v}ml)')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">${v}ml</button>`).join('');
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = [400, 415, 540, 710, 740, 945].map(v => `<button onclick="window.addLog('💧 喝水加壓 (${v}ml)')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">${v}ml</button>`).join('');
             open('simpleModal');
         };
         window.showAfternoonTeaModal = () => {
             document.getElementById('sTitle').innerText = '🧋 下午茶飲品';
-            document.getElementById('sBtns').innerHTML = `
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = `
                 <button onclick="window.addLog('🧋 🍶 焙茶高蛋白拿鐵')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">🍶 焙茶高蛋白拿鐵</button>
                 <button onclick="window.addLog('🧋 🍵 抹茶拿鐵')" class="bg-[#eaf1e8] border-2 border-[#d0e0cd] py-4 rounded-2xl font-bold text-[#6d8c6b]">🍵 抹茶拿鐵</button>
                 <button onclick="window.addLog('🧋 🫐 藍莓無糖豆漿')" class="bg-[#eaeef1] border-2 border-[#cdd4e0] py-4 rounded-2xl font-bold text-[#6b7c8c]">🫐 藍莓無糖豆漿</button>
                 <button onclick="window.addLog('🧋 🥤 無糖泰奶')" class="bg-[#fff1e6] border-2 border-[#e6d0bf] py-4 rounded-2xl font-bold text-[#b57a53]">🥤 無糖泰奶</button>
+                <button onclick="window.addLog('🧋 🫖 無糖奶茶')" class="bg-[#f7efe6] border-2 border-[#e3d2bf] py-4 rounded-2xl font-bold text-[#8c6b5d]">🫖 無糖奶茶</button>
+                <button onclick="window.addLog('🧋 🍫 巧克力牛奶')" class="bg-[#f3eae4] border-2 border-[#d9c4b8] py-4 rounded-2xl font-bold text-[#6e4e3e]">🍫 巧克力牛奶</button>
+                <button onclick="window.addLog('🧋 🥥 椰子水')" class="bg-[#eef7f6] border-2 border-[#cbe3e0] py-4 rounded-2xl font-bold text-[#5a7d79]">🥥 椰子水</button>
             `;
             open('simpleModal');
         };
 
-        window.showKombuchaModal = () => {
-            document.getElementById('sTitle').innerText = '🍋 康普茶 (1/2 水量)';
-            document.getElementById('sBtns').innerHTML = [300, 400, 500].map(v => `<button onclick="window.setKbS2('${v}ml')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">${v}ml</button>`).join('');
+        window.showLightDrinkModal = () => {
+            document.getElementById('sTitle').innerText = '🍹 無負擔飲料 (1/3 飲料)';
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = `
+                <button onclick="window.setDrinkS2('🍊 偶像雙效茶')" class="bg-[#fff5eb] border-2 border-[#f0d8be] py-4 rounded-2xl font-bold text-[#9c6b43]">❶ 🍊 偶像雙效茶</button>
+                <button onclick="window.setDrinkS2('🍋 檸檬綠茶')" class="bg-[#f1f6ec] border-2 border-[#d5e3c8] py-4 rounded-2xl font-bold text-[#647d54]">❷ 🍋 檸檬綠茶</button>
+                <button onclick="window.setDrinkS2('🍋 康普茶')" class="bg-[#fffbe8] border-2 border-[#ebe0b0] py-4 rounded-2xl font-bold text-[#8c7b4b]">❸ 🍋 康普茶</button>
+            `;
             open('simpleModal');
         };
-        window.setKbS2 = (vol) => {
-            document.getElementById('sTitle').innerText = '🍋 康普茶 (2/2 水源)';
-            document.getElementById('sBtns').innerHTML = `<button onclick="window.addLog('🍋 康普茶 (${vol}/水壺)')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">💧 水壺的水 (不計)</button><button onclick="window.addLog('🍋 康普茶 + 💧 水 (${vol})')" class="bg-[#bda493] text-white py-4 rounded-2xl font-bold shadow-lg">🚰 額外的水 (計入)</button>`;
+        window.setDrinkS2 = (drink) => {
+            document.getElementById('sTitle').innerText = `${drink} (2/3 水量)`;
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = [300, 400, 500].map(v => `<button onclick="window.setDrinkS3('${drink}', '${v}ml')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">${v}ml</button>`).join('') +
+                `<button onclick="window.showLightDrinkModal()" class="py-2 text-xs text-[#a38c82] font-bold">← 重選飲料</button>`;
+        };
+        window.setDrinkS3 = (drink, vol) => {
+            document.getElementById('sTitle').innerText = `${drink} (3/3 水源)`;
+            const sBtns = document.getElementById('sBtns');
+            sBtns.className = 'grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto';
+            sBtns.innerHTML = `
+                <button onclick="window.addLog('${drink} (${vol}/水壺)')" class="bg-white border-2 border-[#e6d5c3] py-4 rounded-2xl font-bold text-[#8c6b5d]">💧 水壺的水 (不計)</button>
+                <button onclick="window.addLog('${drink} + 💧 水 (${vol})')" class="bg-[#bda493] text-white py-4 rounded-2xl font-bold shadow-lg">🚰 額外的水 (計入)</button>
+                <button onclick="window.setDrinkS2('${drink}')" class="py-2 text-xs text-[#a38c82] font-bold">← 重選水量</button>
+            `;
         };
 
         const setupDropdownModal = (title, options, baseStr) => {
@@ -426,33 +538,66 @@
             open('dropdownModal');
         };
 
-        window.showSupplementModal = () => setupDropdownModal('🚪 出門前準備', [{v:'none', t:'💧 僅喝水 (不配營養品)'},{v:'💊 B群', t:'配 💊 B群'},{v:'👁️ 葉黃素', t:'配 👁️ 葉黃素'},{v:'🍒 蔓越莓錠', t:'配 🍒 蔓越莓錠'},{v:'✨ 膠原蛋白錠', t:'配 ✨ 膠原蛋白錠'},{v:'💊 B群、👁️ 葉黃素', t:'配 💊 B群 + 👁️ 葉黃素'},{v:'🍒 蔓越莓、✨ 膠原蛋白', t:'配 🍒 蔓越莓 + ✨ 膠原'},{v:'💊 B群、👁️ 葉黃素、🍒 蔓越莓錠、✨ 膠原蛋白錠', t:'🛡️ 💊👁️🍒✨ 全吃 (四種皆有)'}], '🚪 🍋🫒 檸檬橄欖水 (400ml)');
+        window.showSupplementModal = () => {
+            const getSelected = renderSupplementChecks(
+                document.getElementById('cList'),
+                document.getElementById('cToggleAllBtn'),
+                false
+            );
+            document.getElementById('cConfirmBtn').onclick = () => {
+                const base = '🚪 🍋🫒 檸檬橄欖水 (400ml)';
+                const selected = getSelected();
+                window.addLog(selected.length ? `${base} [吃：${selected.join('、')}]` : base);
+            };
+            open('checkModal');
+        };
         window.showPreShield = () => setupDropdownModal('🛡️ 餐前護盾', [{v:'💚 綠棒', t:'💚 綠棒'}, {v:'🩷 粉錠', t:'🩷 粉錠'}, {v:'💚 綠棒、🩷 粉錠', t:'🛡️ 💚 綠棒 + 🩷 粉錠 (全吃)'}], '🛡️ 餐前護盾');
         window.showPostShield = () => setupDropdownModal('🛡️ 餐後護盾', [{v:'🩵 藍棒', t:'🩵 藍棒'}, {v:'🤎 粉褐棒', t:'🤎 粉褐棒'}, {v:'🩵 藍棒、🤎 粉褐棒', t:'🛡️ 🩵 藍棒 + 🤎 粉褐棒 (全吃)'}], '🛡️ 餐後護盾');
-        window.showBedtimeModal = () => setupDropdownModal('💤 睡前防護', [{v:'💛 黃包', t:'💛 黃包'}, {v:'🤍 美白粉', t:'🤍 美白粉'}, {v:'💛 黃包、🤍 美白粉', t:'💤 💛 黃包 + 🤍 美白粉 (全吃)'}], '💤 睡前防護');
+        window.showBedtimeModal = () => setupDropdownModal('💤 睡前防護', [
+            {v:'💛 黃包', t:'💛 黃包'},
+            {v:'🤍 美白粉', t:'🤍 美白粉'},
+            {v:'🩶 美白片', t:'🩶 美白片'},
+            {v:'💛 黃包、🤍 美白粉', t:'💤 💛 黃包 + 🤍 美白粉'},
+            {v:'💛 黃包、🩶 美白片', t:'💤 💛 黃包 + 🩶 美白片'},
+            {v:'🤍 美白粉、🩶 美白片', t:'💤 🤍 美白粉 + 🩶 美白片'},
+            {v:'💛 黃包、🤍 美白粉、🩶 美白片', t:'💤 💛 黃包 + 🤍 美白粉 + 🩶 美白片 (全吃)'}
+        ], '💤 睡前防護');
         window.showUltimateModal = () => setupDropdownModal('🛡️ 終極防護', [{v:'🔴 紅包', t:'🔴 紅包'}, {v:'🟣 紫瓶', t:'🟣 紫瓶'}, {v:'🔴 紅包、🟣 紫瓶', t:'🛡️ 🔴 紅包 + 🟣 紫瓶 (全吃)'}], '🛡️ 終極防護');
 
         const sOpts = {
-            'g_supp': [{v:'🚪 🍋🫒 檸檬橄欖水 (400ml)', t:'💧 僅喝水 (不配營養品)'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：💊 B群]', t:'配 💊 B群'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：👁️ 葉黃素]', t:'配 👁️ 葉黃素'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：🍒 蔓越莓錠]', t:'配 🍒 蔓越莓錠'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：✨ 膠原蛋白錠]', t:'配 ✨ 膠原蛋白錠'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：💊 B群、👁️ 葉黃素]', t:'配 💊 B群 + 👁️ 葉黃素'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：🍒 蔓越莓、✨ 膠原蛋白]', t:'配 🍒 蔓越莓 + ✨ 膠原'},{v:'🚪 🍋🫒 檸檬橄欖水 (400ml) [吃：💊 B群、👁️ 葉黃素、🍒 蔓越莓錠、✨ 膠原蛋白錠]', t:'🛡️ 💊👁️🍒✨ 全吃 (四種皆有)'}],
             'g_morning': [{v:'🌅 🍋☕ 檸檬黑咖啡 (340ml)',t:'🍋☕ 檸檬黑咖啡'},{v:'🌅 🌹🫖 玫瑰暖宮茶 (340ml)',t:'🌹🫖 玫瑰暖宮茶'}],
-            'g_water': [{v:'💧 喝水加壓 (400ml)',t:'💧 400ml'},{v:'💧 喝水加壓 (500ml)',t:'💧 500ml'},{v:'💧 喝水加壓 (710ml)',t:'💧 710ml'},{v:'💧 喝水加壓 (890ml)',t:'💧 890ml'}],
+            'g_water': [{v:'💧 喝水加壓 (400ml)',t:'💧 400ml'},{v:'💧 喝水加壓 (415ml)',t:'💧 415ml'},{v:'💧 喝水加壓 (540ml)',t:'💧 540ml'},{v:'💧 喝水加壓 (710ml)',t:'💧 710ml'},{v:'💧 喝水加壓 (740ml)',t:'💧 740ml'},{v:'💧 喝水加壓 (945ml)',t:'💧 945ml'}],
             'g_pre': [{v:'🛡️ 餐前護盾 [吃：💚 綠棒]',t:'💚 綠棒'},{v:'🛡️ 餐前護盾 [吃：🩷 粉錠]',t:'🩷 粉錠'},{v:'🛡️ 餐前護盾 [吃：💚 綠棒、🩷 粉錠]',t:'🛡️ 💚 綠棒 + 🩷 粉錠'}],
             'g_post': [{v:'🛡️ 餐後護盾 [吃：🩵 藍棒]',t:'🩵 藍棒'},{v:'🛡️ 餐後護盾 [吃：🤎 粉褐棒]',t:'🤎 粉褐棒'},{v:'🛡️ 餐後護盾 [吃：🩵 藍棒、🤎 粉褐棒]',t:'🛡️ 🩵 藍棒 + 🤎 粉褐棒'}],
-            'g_kb': [{v:'🍋 康普茶 (300ml/水壺)',t:'💧 300ml (水壺)'},{v:'🍋 康普茶 + 💧 水 (300ml)',t:'🚰 300ml (額外)'},{v:'🍋 康普茶 (400ml/水壺)',t:'💧 400ml (水壺)'},{v:'🍋 康普茶 + 💧 水 (400ml)',t:'🚰 400ml (額外)'},{v:'🍋 康普茶 (500ml/水壺)',t:'💧 500ml (水壺)'},{v:'🍋 康普茶 + 💧 水 (500ml)',t:'🚰 500ml (額外)'}],
-            'g_tea': [{v:'🧋 🍶 焙茶高蛋白拿鐵',t:'🍶 焙茶拿鐵'},{v:'🧋 🍵 抹茶拿鐵',t:'🍵 抹茶拿鐵'},{v:'🧋 🫐 藍莓無糖豆漿',t:'🫐 藍莓豆漿'},{v:'🧋 🥤 無糖泰奶',t:'🥤 無糖泰奶'}],
-            'g_bed': [{v:'💤 睡前防護 [吃：💛 黃包]',t:'💛 黃包'},{v:'💤 睡前防護 [吃：🤍 美白粉]',t:'🤍 美白粉'},{v:'💤 睡前防護 [吃：💛 黃包、🤍 美白粉]',t:'💤 💛 黃包 + 🤍 美白粉'}],
+            'g_tea': [{v:'🧋 🍶 焙茶高蛋白拿鐵',t:'🍶 焙茶拿鐵'},{v:'🧋 🍵 抹茶拿鐵',t:'🍵 抹茶拿鐵'},{v:'🧋 🫐 藍莓無糖豆漿',t:'🫐 藍莓豆漿'},{v:'🧋 🥤 無糖泰奶',t:'🥤 無糖泰奶'},{v:'🧋 🫖 無糖奶茶',t:'🫖 無糖奶茶'},{v:'🧋 🍫 巧克力牛奶',t:'🍫 巧克力牛奶'},{v:'🧋 🥥 椰子水',t:'🥥 椰子水'}],
+            'g_bed': [{v:'💤 睡前防護 [吃：💛 黃包]',t:'💛 黃包'},{v:'💤 睡前防護 [吃：🤍 美白粉]',t:'🤍 美白粉'},{v:'💤 睡前防護 [吃：🩶 美白片]',t:'🩶 美白片'},{v:'💤 睡前防護 [吃：💛 黃包、🤍 美白粉]',t:'💤 💛 黃包 + 🤍 美白粉'},{v:'💤 睡前防護 [吃：💛 黃包、🩶 美白片]',t:'💤 💛 黃包 + 🩶 美白片'},{v:'💤 睡前防護 [吃：🤍 美白粉、🩶 美白片]',t:'💤 🤍 美白粉 + 🩶 美白片'},{v:'💤 睡前防護 [吃：💛 黃包、🤍 美白粉、🩶 美白片]',t:'💤 💛 黃包 + 🤍 美白粉 + 🩶 美白片 (全吃)'}],
             'g_ult': [{v:'🛡️ 終極防護 [吃：🔴 紅包]',t:'🔴 紅包'},{v:'🛡️ 終極防護 [吃：🟣 紫瓶]',t:'🟣 紫瓶'},{v:'🛡️ 終極防護 [吃：🔴 紅包、🟣 紫瓶]',t:'🛡️ 🔴 紅包 + 🟣 紫瓶'}]
         };
+
+        let getManualSuppSelected = () => [];
 
         window.handleMChange = () => {
             const v = document.getElementById('mMain').value;
             const area = document.getElementById('mSubArea');
             const sub = document.getElementById('mSub');
             const weightArea = document.getElementById('mWeightArea');
+            const suppArea = document.getElementById('mSuppArea');
+            const drinkArea = document.getElementById('mDrinkArea');
             area.classList.add('hidden');
             weightArea.classList.add('hidden');
+            suppArea.classList.add('hidden');
+            drinkArea.classList.add('hidden');
             if (v === 'g_weight') {
                 weightArea.classList.remove('hidden');
+            } else if (v === 'g_supp') {
+                getManualSuppSelected = renderSupplementChecks(
+                    document.getElementById('mSuppChecks'),
+                    document.getElementById('mSuppToggleAll'),
+                    true
+                );
+                suppArea.classList.remove('hidden');
+            } else if (v === 'g_drink') {
+                drinkArea.classList.remove('hidden');
             } else if (sOpts[v]) {
                 sub.innerHTML = sOpts[v].map(o => `<option value="${o.v}">${o.t}</option>`).join('');
                 area.classList.remove('hidden');
@@ -463,6 +608,9 @@
             document.getElementById('mTime').value = formatNowHHMM();
             document.getElementById('mMain').selectedIndex = 0;
             document.getElementById('mWeight').value = '';
+            document.getElementById('mDrinkType').selectedIndex = 0;
+            document.getElementById('mDrinkVol').selectedIndex = 0;
+            document.getElementById('mDrinkSrc').selectedIndex = 0;
             window.handleMChange();
             open('manualBox');
         };
@@ -482,6 +630,20 @@
                     return;
                 }
                 window.addLog(`⚖️ 體重紀錄：${val} kg`, t);
+                return;
+            }
+            if (m === 'g_supp') {
+                const base = '🚪 🍋🫒 檸檬橄欖水 (400ml)';
+                const selected = getManualSuppSelected();
+                window.addLog(selected.length ? `${base} [吃：${selected.join('、')}]` : base, t);
+                return;
+            }
+            if (m === 'g_drink') {
+                const drink = document.getElementById('mDrinkType').value;
+                const vol = document.getElementById('mDrinkVol').value;
+                const src = document.getElementById('mDrinkSrc').value;
+                const act = src === 'kettle' ? `${drink} (${vol}/水壺)` : `${drink} + 💧 水 (${vol})`;
+                window.addLog(act, t);
                 return;
             }
             const act = sOpts[m] ? document.getElementById('mSub').value : m;
